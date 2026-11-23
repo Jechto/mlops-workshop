@@ -39,7 +39,8 @@ class: px-12 py-9
 
 | | |
 |---|---|
-| 13:00 | **Lecture:** what makes a result reproducible |
+| 13:00 | **Post-it:** what "reproducible" means to you |
+| 13:05 | **Lecture:** what makes a result reproducible |
 | 13:40 | **Hands-on:** the reproducibility ladder |
 | 14:30 | *Break* |
 | 14:45 | **Lecture:** tracking and lineage |
@@ -59,6 +60,42 @@ class: px-12 py-9
 
 </div>
 </div>
+
+---
+class: px-12 py-9
+---
+
+<div class="kicker">Module 2 · Before we start · 5 min</div>
+
+# Your definition, on a post-it
+
+<div class="grid grid-cols-[1.3fr_1fr] gap-10 mt-8 items-center">
+<div>
+
+<p style="font-size: 1.3rem">"Reproducible means …"</p>
+
+<ul class="mt-6">
+<li>One sentence, your own words</li>
+<li>Alone and in silence. Don't compare yet</li>
+<li>Think of your own work: what would have to be true?</li>
+<li>Done? Stick it on the board, anywhere</li>
+</ul>
+
+</div>
+<div class="postit">Reproducible means …</div>
+</div>
+
+<style>
+.postit {
+  background: #fde68a; width: 220px; height: 200px; transform: rotate(-3deg);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12); padding: 1.2rem; font-size: 1.1rem; font-style: italic; color: #555;
+}
+</style>
+
+<!--
+Same setup as the MLOps post-it this morning. Hand out post-its and markers before showing this slide. Set a 5-minute timer.
+No clustering by the room: people stick their post-it up, unsorted, and sit down. I cluster them during the ladder hands-on and show the result in the wrap-up.
+-->
 
 ---
 class: px-12 py-9
@@ -96,7 +133,7 @@ layout: center
 class: text-center
 ---
 
-<div class="kicker">13:00–13:40 · Lecture 1</div>
+<div class="kicker">13:05–13:40 · Lecture 1</div>
 
 # What makes a result reproducible?
 
@@ -1039,6 +1076,29 @@ class: px-12 py-9
 </div>
 <div class="flex justify-center"><LifecycleRing :size="460" half="dev" :notes="{ Data: 'bronze → gold', Experiment: 'tracked runs', Train: 'seeded, locked', Evaluate: '±0.5 pp' }" /></div>
 </div>
+
+---
+class: px-12 py-9
+---
+
+<div class="kicker">Wrap-up · Your post-its</div>
+
+# What did the board say about reproducibility?
+
+<div class="grid grid-cols-2 gap-10 mt-8">
+<div class="col">
+<h4>The board</h4>
+<p>Here is how I clustered your post-its from 13:00. Which clusters are biggest? Would you move any post-it?</p>
+</div>
+<div class="col">
+<h4>The equation</h4>
+<p>Which of the six terms did the board already name? Which term did nobody write down?</p>
+</div>
+</div>
+
+<!--
+About 2 minutes. Walk through the cluster names, then hold them against the equation table on the previous slide. Likely gaps to look for: environment, randomness and context (who ran it, with what).
+-->
 
 ---
 class: px-12 py-9

@@ -37,20 +37,26 @@ Same seed and threads on one machine gave bit-identical runs, including inside t
 - [ ] Every VPS is provisioned as in [`instructor/scripts/README.md`](../scripts/README.md): `~/mlops-data/inbox` built with `build_inbox.py`, batches 1 and 2 landed, the repo at `~/mlops-workshop` on `main`, a `.venv` in every project folder, the uv cache warmed for the offline lock in rung 3, and the `python:3.12-slim` and `ghcr.io/astral-sh/uv:0.12` images pulled (take-home).
 - [ ] On one VPS, in `2-reproducibility/1-ladder`: `make train` runs; `make data` stops at gap (a).
 - [ ] The reference gold sha256 above is on the partner-check slide.
+- [ ] Post-its (one per participant, plus spares) and markers on the tables, and a free area on the board for the post-its.
 
 ## Run sheet
 
 | Time | Block | Nicki | Co-teacher |
 |---|---|---|---|
-| 13:00–13:40 | Lecture 1 | The equation, term by term; the ladder preview | Check that the VPS login page loads |
+| 13:00–13:05 | Post-it | "Reproducible means …": alone, in silence, 5-min timer; post-its go on the board unsorted | Hand out post-its and markers before the slide |
+| 13:05–13:40 | Lecture 1 | The equation, term by term; the ladder preview | Check that the VPS login page loads |
 | 13:40–13:45 | Setup | First VPS use: ThinLinc, VS Code, `cd ~/mlops-workshop/2-reproducibility/1-ladder` | Help with logins |
-| 13:45–14:30 | Ladder | Call the rungs on the clock: 13:53 config, 14:01 environment, 14:08 data, 14:23 partner check | Walk between pairs; gaps (a)–(c) are where people get stuck |
+| 13:45–14:30 | Ladder | Call the rungs on the clock: 13:53 config, 14:01 environment, 14:08 data, 14:23 partner check. In between, cluster the post-its on the board and name each cluster | Walk between pairs; gaps (a)–(c) are where people get stuck. Photograph the board once it is clustered |
 | 14:30–14:45 | Break | Everyone commits, then `cd ../2-lineage` before leaving | Same |
 | 14:45–15:15 | Lecture 2 | Tracking, the registry, lineage | Help people start `make mlflow` in a second terminal |
 | 15:15–15:50 | Hands-on 2 | 15:35: call the detective task, even for pairs who aren't done | Walk between pairs |
-| 15:50–16:00 | Wrap-up | Light the Development half of the ring; "which term is hardest to pin down when air-gapped?" | Check every VPS rolled back (the newest `eurosat-triage` version is the batches 1–3 run); record new terms on the vocabulary sheet |
+| 15:50–16:00 | Wrap-up | Light the Development half of the ring; the post-it clusters against the equation (~2 min); "which term is hardest to pin down when air-gapped?" | Check every VPS rolled back (the newest `eurosat-triage` version is the batches 1–3 run); record new terms on the vocabulary sheet |
 
 **Running late in the ladder:** anyone can jump ahead with `cd ../2-lineage` (the ladder, solved) and do the partner check from there. **Running late in hands-on 2:** skip step 2 (compare runs); never skip the detective task.
+
+## Post-it record
+
+Type the clustered board into this section (or a copy of it) from the photograph, the same way as the [Module 1 room record](1-room-record.md): one heading per cluster name, each post-it as written, plus a "did not fit" list. Note which terms of the equation no post-it named.
 
 ## After the day
 
