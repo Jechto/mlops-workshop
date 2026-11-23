@@ -20,6 +20,8 @@ class: px-12 py-9
 
 <p class="lede">How do we move from one experiment, model or user to many?</p>
 
+<div class="flex justify-center mt-6"><img src="/img/title-retrain.png" alt="Model decay and regular retraining" style="max-height: 250px; max-width: 80%" /></div>
+
 <div class="footline">Build something better before building more.</div>
 
 <!--
@@ -100,7 +102,7 @@ class: px-12 py-9
 
 <div v-click class="callout mt-8">"Premature optimisation is the root of all evil." Scaling is optimisation. Do it when you have a working system <b>and a requirement</b> it doesn't meet.</div>
 
-<div class="footline">Knuth, <i>Structured Programming with go to Statements</i>, Computing Surveys, 1974.</div>
+<div class="footline">[1] Knuth, <i>Structured Programming with go to Statements</i>, Computing Surveys, 1974.</div>
 
 <!--
 ~5 min motto callback. Yesterday's motto, today's corollary. "When can we start?" from DTU day12: only when the thing works and someone needs more of it.
@@ -167,26 +169,25 @@ class: px-12 py-9
 
 # One run answers nothing. A question needs many.
 
-<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-6">
+<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-4">
 <div>
 
-<ol class="steps">
+<ol class="steps text-sm">
 <li><b>Run:</b> one training execution with a fixed configuration, data version and code version.</li>
 <li><b>Sweep:</b> many runs launched together over a space of configurations. Grid and random search are sweeps.</li>
 <li><b>Hyperparameter optimisation (HPO):</b> a sweep where each new configuration is chosen <b>from the results so far</b>.</li>
 <li><b>Experiment:</b> the named group of runs that answers one question.</li>
 </ol>
 
-<div class="callout mt-5 text-sm">Random search beats grid search when only a few hyperparameters matter, and HPO beats both when runs are expensive.</div>
-
 </div>
 <div class="flex flex-col items-center">
 <ScaleAxes active="runs" :detail="false" />
 <div class="small mt-4">Stops at <b>compute</b>: how many runs fit on the machines at once. You will measure exactly where in 40 minutes.</div>
+<div class="callout mt-3 text-sm">Random search beats grid search when only a few hyperparameters matter, and HPO beats both when runs are expensive.</div>
 </div>
 </div>
 
-<div class="footline">Bergstra &amp; Bengio, <i>Random Search for Hyper-Parameter Optimization</i>, JMLR 2012; Akiba et al., <i>Optuna</i>, KDD 2019.</div>
+<div class="footline">[2] Bergstra &amp; Bengio, <i>Random Search for Hyper-Parameter Optimization</i>, JMLR 2012.<br>[3] Akiba et al., <i>Optuna</i>, KDD 2019.</div>
 
 <!--
 Preview of the hands-on. Emphasise the vocabulary: we say "run" for one execution and "experiment" for the group. Optuna calls them trial and study: that is the tool's name, not ours.
@@ -220,7 +221,7 @@ class: px-12 py-9
 </div>
 </div>
 
-<div class="footline">Micikevicius et al., <i>Mixed Precision Training</i>, ICLR 2018.</div>
+<div class="footline">[4] Micikevicius et al., <i>Mixed Precision Training</i>, ICLR 2018.</div>
 
 <!--
 From DTU day12: data loading tips, data formats, prefetching, AMP. Keep it at the level of "which lever exists"; no code.
@@ -234,17 +235,17 @@ class: px-12 py-9
 
 # Make each request cheaper before adding replicas
 
-<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-6">
+<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-4">
 <div>
 
-<ol class="steps">
+<ol class="steps text-sm">
 <li><b>Batching:</b> predict on 256 tiles at once, not 256 times on one. The backlog card is a batch job, not 2 million requests.</li>
 <li><b>Caching:</b> the same tile, the same model version, the same answer. Don't compute it twice.</li>
 <li><b>Quantisation:</b> 32-bit weights to 8-bit. About 4× smaller, often faster on CPU. Check that accuracy holds: that is a gate, see 15:20.</li>
 <li><b>Replicas:</b> only now, run more copies behind a load balancer.</li>
 </ol>
 
-<div class="callout mt-5 text-sm">Replicas multiply cost. The first three divide it.</div>
+<div class="callout mt-3 text-sm">Replicas multiply cost. The first three divide it.</div>
 
 </div>
 <div class="flex flex-col items-center">
@@ -253,7 +254,7 @@ class: px-12 py-9
 </div>
 </div>
 
-<div class="footline">Jacob et al., <i>Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</i>, CVPR 2018.</div>
+<div class="footline">[5] Jacob et al., <i>Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</i>, CVPR 2018.</div>
 
 <!--
 The order is the point. Most teams jump straight to step 4.
@@ -283,6 +284,46 @@ class: px-12 py-9
 
 <!--
 One slide, not a survey. The point: these are implementations of capabilities, same framing as the whole workshop. Don't go deeper unless asked.
+-->
+
+---
+class: px-12 py-9
+---
+
+<div class="kicker">Lecture 1 · Axis 3 · Several modalities</div>
+
+# Speed is a requirement you set, per stream
+
+<div class="grid grid-cols-[1.3fr_1fr] gap-10 mt-5">
+<div class="text-sm">
+
+| Stream | Shape of the work | Speed that matters |
+|---|---|---|
+| **Images** | Many small inputs | Throughput: batch them |
+| **Audio** | Long inputs, GPU-heavy | Hours of audio per hour |
+| **Documents** | OCR, then an LLM | Tokens per second, cost per page |
+| **Analyst search** | One person waiting | p95 latency |
+
+</div>
+<div>
+
+<div class="col">
+<h4>One service per modality</h4>
+<p class="text-sm">Each scales, updates and rolls back on its own. More services to run and monitor.</p>
+</div>
+
+<div class="col mt-5">
+<h4>One combined model</h4>
+<p class="text-sm">One artefact, one version. The slowest modality sets the pace, and one bad stream blocks a release for all of them.</p>
+</div>
+
+</div>
+</div>
+
+<div class="callout mt-5">Write the latency or throughput target for each stream <b>before</b> choosing hardware or a serving engine. Without a target, "fast enough" is never decided.</div>
+
+<!--
+Most of the room's pipelines mix images, audio and text. Usual answer: one service per modality, combined downstream, with GPUs shared by a scheduler (after the break). Not every stream needs to be real-time: the 600 hours of audio a week is a batch job with a throughput target.
 -->
 
 ---
@@ -383,7 +424,7 @@ class: px-12 py-9
 
 <div class="callout mt-5 text-sm"><b>Communication overhead vs. device utilisation.</b> Distributing only pays when the devices spend more time computing than waiting for each other. And don't hand-roll it: <code>torchrun</code>, PyTorch Lightning or Hugging Face Accelerate do it in a few lines.</div>
 
-<div class="footline">Li et al., <i>PyTorch Distributed</i>, VLDB 2020; Zhao et al., <i>PyTorch FSDP</i>, VLDB 2023.</div>
+<div class="footline">[6] Li et al., <i>PyTorch Distributed</i>, VLDB 2020.<br>[7] Zhao et al., <i>PyTorch FSDP</i>, VLDB 2023.</div>
 
 <style>
 .par { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -647,7 +688,7 @@ class: px-12 py-9
 </div>
 </div>
 
-<div class="footline">Cawley &amp; Talbot, <i>On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation</i>, JMLR 2010.</div>
+<div class="footline">[8] Cawley &amp; Talbot, <i>On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation</i>, JMLR 2010.</div>
 
 <!--
 The click reveals our answer after the pairs have talked for 3 minutes. "A set the optimiser never saw" is the holdout set: setup for 15:20.
@@ -1061,7 +1102,7 @@ class: px-12 py-9
 </div>
 </div>
 
-<div class="footline">Google Cloud, <i>MLOps: Continuous delivery and automation pipelines in machine learning</i>.</div>
+<div class="footline">[9] Google Cloud, <i>MLOps: Continuous delivery and automation pipelines in machine learning</i>.</div>
 
 <!--
 Same levels as yesterday's maturity slide in Module 1, now with a checklist. Each table ticks quietly (1 min); the wrap-up asks for one box to work on first.
@@ -1240,19 +1281,20 @@ class: px-12 py-9
 # Sources
 
 <ul class="text-xs sources mt-4">
-<li>Knuth, D. E. <i>Structured Programming with go to Statements</i>. ACM Computing Surveys 6(4), 1974.</li>
-<li>Bergstra, J. &amp; Bengio, Y. <i>Random Search for Hyper-Parameter Optimization</i>. JMLR 13, 2012.</li>
-<li>Akiba, T., Sano, S., Yanase, T., Ohta, T. &amp; Koyama, M. <i>Optuna: A Next-generation Hyperparameter Optimization Framework</i>. KDD 2019.</li>
-<li>Cawley, G. C. &amp; Talbot, N. L. C. <i>On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation</i>. JMLR 11, 2010.</li>
-<li>Micikevicius, P. et al. <i>Mixed Precision Training</i>. ICLR 2018.</li>
-<li>Jacob, B. et al. <i>Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</i>. CVPR 2018.</li>
-<li>Li, S. et al. <i>PyTorch Distributed: Experiences on Accelerating Data Parallel Training</i>. VLDB 2020.</li>
-<li>Zhao, Y. et al. <i>PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</i>. VLDB 2023.</li>
-<li>Google Cloud. <i>MLOps: Continuous delivery and automation pipelines in machine learning</i>. Cloud Architecture Center.</li>
-<li>Detlefsen, N. S. <i>02476 Machine Learning Operations</i>, DTU: lectures on continuous integration, cloud and scaling applications.</li>
-<li>VPS measurements: <code>vps-benchmark-results.txt</code> (participant VPS, 16 Nov 2026).</li>
+<li>[1] Knuth, D. E. <i>Structured Programming with go to Statements</i>. ACM Computing Surveys 6(4), 1974.</li>
+<li>[2] Bergstra, J. &amp; Bengio, Y. <i>Random Search for Hyper-Parameter Optimization</i>. JMLR 13, 2012.</li>
+<li>[3] Akiba, T., Sano, S., Yanase, T., Ohta, T. &amp; Koyama, M. <i>Optuna: A Next-generation Hyperparameter Optimization Framework</i>. KDD 2019.</li>
+<li>[4] Micikevicius, P. et al. <i>Mixed Precision Training</i>. ICLR 2018.</li>
+<li>[5] Jacob, B. et al. <i>Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</i>. CVPR 2018.</li>
+<li>[6] Li, S. et al. <i>PyTorch Distributed: Experiences on Accelerating Data Parallel Training</i>. VLDB 2020.</li>
+<li>[7] Zhao, Y. et al. <i>PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</i>. VLDB 2023.</li>
+<li>[8] Cawley, G. C. &amp; Talbot, N. L. C. <i>On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation</i>. JMLR 11, 2010.</li>
+<li>[9] Google Cloud. <i>MLOps: Continuous delivery and automation pipelines in machine learning</i>. Cloud Architecture Center.</li>
+<li>[10] Detlefsen, N. S. <i>02476 Machine Learning Operations</i>, DTU: lectures on continuous integration, cloud and scaling applications.</li>
+<li>[11] VPS measurements: <code>vps-benchmark-results.txt</code> (participant VPS, 16 Nov 2026).</li>
 </ul>
 
 <style>
-.sources li { margin-bottom: 0.45rem; }
+.sources { list-style: none; padding-left: 0; }
+.sources li { margin-bottom: 0.45rem; padding-left: 0; }
 </style>

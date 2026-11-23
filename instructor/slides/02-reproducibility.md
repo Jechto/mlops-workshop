@@ -20,6 +20,8 @@ class: px-12 py-9
 
 <p class="lede">Can somebody else reproduce what we did, and tell where a result came from?</p>
 
+<div class="flex justify-center mt-6"><img src="/img/title-versioning.png" alt="Versioning code and data" style="max-height: 250px; max-width: 80%" /></div>
+
 <div class="footline">Build something better before building more.</div>
 
 <!--
@@ -203,7 +205,7 @@ class: px-12 py-9
 </div>
 </div>
 
-<div class="footline">After the DTU MLOps course, day 3: the industry perspective.</div>
+<div class="footline">[1] DTU course 02476 <i>Machine Learning Operations</i>, day 3: the industry perspective.</div>
 
 <!--
 Reused from DTU day 3, minus the research-crisis material. Ask: which of these four bites hardest in your organisation?
@@ -911,7 +913,7 @@ class: px-12 py-9
 
 # One capability, several trackers
 
-<div class="mt-5">
+<div class="mt-3 text-sm">
 
 | Tool | Licence | Runs inside an air gap? | Notes |
 |---|---|---|---|
@@ -922,7 +924,9 @@ class: px-12 py-9
 
 </div>
 
-<div class="callout mt-6">Ask the questions an enclave asks: <b>where is the metadata stored</b>, can it run <b>with no outbound network</b>, and what happens to your lineage <b>if the vendor disappears</b>?</div>
+<div class="callout mt-3 text-sm">Ask the questions an enclave asks: <b>where is the metadata stored</b>, can it run <b>with no outbound network</b>, and what happens to your lineage <b>if the vendor disappears</b>?</div>
+
+<div class="footline">[2] Neptune.ai, <i>Transition hub</i>: hosted service sunset on 5 March 2026, docs.neptune.ai/transition_hub.</div>
 
 <!--
 Neptune is the cautionary tale: lineage stored in someone else's SaaS can vanish with three months' notice. Source: docs.neptune.ai/transition_hub (sunset 5 March 2026).
@@ -1184,3 +1188,21 @@ Day 2 starts in the folder <code>3-monitoring/start</code>: everything from toda
 </div>
 <div class="flex justify-center"><LifecycleRing :size="300" half="ops" center="tomorrow" /></div>
 </div>
+
+---
+class: px-12 py-9
+---
+
+<div class="kicker">Module 2 · Sources</div>
+
+# Sources
+
+<ul class="text-xs sources mt-4">
+<li>[1] Skafte Detlefsen, N. et al. <i>Machine Learning Operations</i> (DTU course 02476), day 3: the industry perspective. https://skaftenicki.github.io/dtu_mlops/</li>
+<li>[2] Neptune.ai. <i>Transition hub</i> (hosted service sunset, 5 March 2026). docs.neptune.ai/transition_hub</li>
+</ul>
+
+<style>
+.sources { list-style: none; padding-left: 0; }
+.sources li { margin-bottom: 0.45rem; }
+</style>

@@ -90,7 +90,7 @@ Stages 1–3 of `make check` pass with the colleague's change: only the quality 
 
 | Time | Block | Nicki | Co-teacher |
 |---|---|---|---|
-| 13:00–13:40 | Lecture 1 | Motto callback, the four axes (show of hands), compute, cloud vs. enclave, bottlenecks | Check that everyone has run `docker compose down` |
+| 13:00–13:40 | Lecture 1 | Motto callback, the four axes (show of hands), speed targets per modality, compute, cloud vs. enclave, bottlenecks | Check that everyone has run `docker compose down` |
 | 13:40–14:30 | Hands-on 1 | 13:45 predictions written down before anyone runs; 14:00 reveal; 14:05 start Part B; 14:25 partner question | Walk between pairs; gap (c) is where people get stuck; watch for anyone trying `JOBS=8` |
 | 14:30–14:45 | Break | `make hpo` can keep running | Same |
 | 14:45–15:20 | Scheduling | Lecture, then the 8-GPU sharing-rules discussion at the tables | Collect the tables' rules on the board |

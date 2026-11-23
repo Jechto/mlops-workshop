@@ -20,6 +20,8 @@ class: px-12 py-9
 
 <p class="lede">How do we know whether an ML system is still working?</p>
 
+<div class="flex justify-center mt-6"><img src="/img/title-data-drift.png" alt="A feature drifting between two years" style="max-height: 250px; max-width: 80%" /></div>
+
 <div class="footline">Build something better before building more.</div>
 
 <!--
@@ -142,6 +144,8 @@ async def predict(file: UploadFile):
 
 </div>
 </div>
+
+<div class="footline">[1] Skafte Detlefsen, <i>Machine Learning Operations</i> (DTU 02476), day 8.</div>
 
 <!--
 From DTU day 8. Point at step 3: training/serving skew is one of the most common silent failures. Reuse the code that defines the eval transform; never re-implement it in the service.
@@ -278,6 +282,8 @@ class: px-12 py-9
 </div>
 
 <div class="callout mt-7"><b>30 seconds with your neighbour:</b> for the satellite triage model, name one of each that could happen <i>this week</i>.</div>
+
+<div class="footline">[1] Skafte Detlefsen, <i>Machine Learning Operations</i> (DTU 02476), day 11.</div>
 
 <!--
 DTU day 11's software / ML / business split, with "business" renamed outcome. Take 2–3 answers from the room, one per column. If the outcome column is hard: "analysts start double-checking every Industrial tile, so the model saves no time".
@@ -440,6 +446,8 @@ class: px-12 py-9
 
 <div class="callout mt-5">All three are <b>drift</b>. Covariate and label shift are visible without labels. Concept shift is only visible once labels arrive.</div>
 
+<div class="footline">[1] Skafte Detlefsen, <i>Machine Learning Operations</i> (DTU 02476), day 11.<br>[2] Huyen, <i>Designing Machine Learning Systems</i>, 2022, ch. 8.</div>
+
 <style>
 .drift { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
 .drift th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 2px solid var(--ink); padding: 0.3rem 0.5rem; }
@@ -478,9 +486,36 @@ $$\mathrm{PSI} = \sum_{k} (p_k - q_k)\,\ln\frac{p_k}{q_k}$$
 
 <div class="callout mt-5">A <b>production window</b> is a span of what the service saw, compared <i>as a whole</i>. One odd tile is not drift.</div>
 
+<div class="footline">[3] Rabanser et al., <i>Failing Loudly</i>, 2019.</div>
+
 <!--
 p = share of class k in the window, q = share in the reference data. Add a small epsilon so empty classes don't divide by zero (that is one of the gaps in drift.py).
 Mention: Evidently, alibi-detect, NannyML implement these and more; the take-home compares Evidently's numbers with yours.
+-->
+
+---
+class: px-12 py-9
+---
+
+<div class="kicker">Lecture 1 · Several modalities</div>
+
+# One pipeline, one drift signal per modality
+
+<div class="mt-5">
+
+| Modality | Cheap input signal to compare | A typical silent failure |
+|---|---|---|
+| **Images** | Mean brightness, contrast, size, sensor id | A new camera or haze: valid pixels, different world |
+| **Audio** | Level, sample rate, codec, share of silence | A new recording system: same words, worse transcripts |
+| **Text and OCR** | Language mix, length, OCR confidence, unknown-character rate | Poorer scans: the extractor still answers, with garbage |
+| **Tabular and network** | Feature ranges, missing values, new categories | A firmware update renames a field: zeros everywhere |
+
+</div>
+
+<div class="callout mt-5">When modalities are combined, one stream can degrade while the others hide it. Monitor <b>each stream before it is combined</b>, and the combined output after.</div>
+
+<!--
+Same KS and PSI as on the last slide; only the feature you compute changes. Ask: "which of your inputs would you notice last if it broke?" The scenario cards after the break have one system per modality, so this is the bridge to the design exercise.
 -->
 
 ---
@@ -510,6 +545,8 @@ class: px-12 py-9
 <div class="callout"><b>Prometheus</b> is one implementation of "metrics": the service exposes its numbers at <code>/metrics</code>, and Prometheus <b>pulls</b> them every few seconds and stores them as time series. Open source, runs inside the enclave.</div>
 <div class="small">Other implementations of the same capability: InfluxDB, VictoriaMetrics, OpenTelemetry collectors, a cloud vendor's monitoring service.</div>
 </div>
+
+<div class="footline">[4] Prometheus documentation, prometheus.io/docs.</div>
 
 ---
 class: px-12 py-9
@@ -551,6 +588,8 @@ histogram_quantile(0.95,
 </div>
 
 <div class="small mt-4">You will type these two queries in 15 minutes.</div>
+
+<div class="footline">[4] Prometheus documentation, prometheus.io/docs.</div>
 
 ---
 layout: center
@@ -937,7 +976,7 @@ class: px-12 py-9
 <li><b>Context decides:</b> a 3-point accuracy drop is noise for one task and a crisis for another.</li>
 </ul>
 
-<div class="footline">Shankar et al., <i>Operationalizing Machine Learning: An Interview Study</i>, 2022.</div>
+<div class="footline">[5] Shankar et al., <i>Operationalizing Machine Learning: An Interview Study</i>, 2022.<br>[6] U.S. SEC, <i>In the Matter of Knight Capital Americas LLC</i>, 2013.</div>
 
 ---
 class: px-12 py-9
@@ -1176,17 +1215,18 @@ class: px-12 py-9
 # Sources
 
 <ul class="text-xs sources mt-4">
-<li>Huyen, C. <i>Designing Machine Learning Systems</i>. O'Reilly, 2022, ch. 7 (deployment) and ch. 8 (data distribution shifts and monitoring).</li>
-<li>Shankar, S., Garcia, R., Hellerstein, J. M. &amp; Parameswaran, A. G. <i>Operationalizing Machine Learning: An Interview Study</i>. arXiv:2209.09125, 2022.</li>
-<li>Sculley, D. et al. <i>Hidden Technical Debt in Machine Learning Systems</i>. NeurIPS 2015.</li>
-<li>Rabanser, S., Günnemann, S. &amp; Lipton, Z. <i>Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift</i>. NeurIPS 2019.</li>
-<li>Lipton, Z., Wang, Y.-X. &amp; Smola, A. <i>Detecting and Correcting for Label Shift with Black Box Predictors</i>. ICML 2018.</li>
-<li>Breck, E. et al. <i>The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction</i>. IEEE Big Data 2017.</li>
-<li>U.S. Securities and Exchange Commission. Administrative order, Release No. 34-70694, <i>In the Matter of Knight Capital Americas LLC</i>, 2013.</li>
-<li>Prometheus documentation: metric types, <code>rate()</code> and <code>histogram_quantile()</code>. prometheus.io/docs.</li>
-<li>Skafte Detlefsen, N. <i>Machine Learning Operations</i> (DTU 02476), days 8 and 11. skaftenicki.github.io/dtu_mlops.</li>
+<li>[1] Skafte Detlefsen, N. <i>Machine Learning Operations</i> (DTU 02476), days 8 and 11. skaftenicki.github.io/dtu_mlops.</li>
+<li>[2] Huyen, C. <i>Designing Machine Learning Systems</i>. O'Reilly, 2022, ch. 7 (deployment) and ch. 8 (data distribution shifts and monitoring).</li>
+<li>[3] Rabanser, S., Günnemann, S. &amp; Lipton, Z. <i>Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift</i>. NeurIPS 2019.</li>
+<li>[4] Prometheus documentation: metric types, <code>rate()</code> and <code>histogram_quantile()</code>. prometheus.io/docs.</li>
+<li>[5] Shankar, S., Garcia, R., Hellerstein, J. M. &amp; Parameswaran, A. G. <i>Operationalizing Machine Learning: An Interview Study</i>. arXiv:2209.09125, 2022.</li>
+<li>[6] U.S. Securities and Exchange Commission. Administrative order, Release No. 34-70694, <i>In the Matter of Knight Capital Americas LLC</i>, 2013.</li>
+<li>[7] Sculley, D. et al. <i>Hidden Technical Debt in Machine Learning Systems</i>. NeurIPS 2015.</li>
+<li>[8] Lipton, Z., Wang, Y.-X. &amp; Smola, A. <i>Detecting and Correcting for Label Shift with Black Box Predictors</i>. ICML 2018.</li>
+<li>[9] Breck, E. et al. <i>The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction</i>. IEEE Big Data 2017.</li>
 </ul>
 
 <style>
+.sources { list-style: none; padding-left: 0; }
 .sources li { margin-bottom: 0.45rem; }
 </style>

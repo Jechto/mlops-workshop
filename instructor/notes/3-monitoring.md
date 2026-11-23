@@ -65,7 +65,7 @@ Timings: `make traffic` takes 10–30 s per batch on a workstation (expect ~1 mi
 
 | Time | Block | Nicki | Co-teacher |
 |---|---|---|---|
-| 09:00–09:40 | Lecture 1 | Deployment bridge, four layers, green system/wrong model, label lag exercise, drift, metrics | Ask everyone to log in to the VPS and start `make mlflow` during the lecture; check `make serve` on a few machines |
+| 09:00–09:40 | Lecture 1 | Deployment bridge, four layers, green system/wrong model, label lag exercise, drift (one signal per modality), metrics | Ask everyone to log in to the VPS and start `make mlflow` during the lecture; check `make serve` on a few machines |
 | 09:40–09:45 | Setup | `cd ~/mlops-workshop/3-monitoring/start`, `make serve` | "permission denied" on Docker = log out and in; "no registered version" = register one in MLflow |
 | 09:45–10:00 | Part 1 | 09:58: call `make traffic BATCH=4` for everyone, done or not | Walk between pairs; `cd ../solution-part1 && make serve` for the stuck |
 | 10:00–10:20 | Part 2 | 10:12: call batch 5 | Gap (c) is where people get stuck (eps, bincount) |
