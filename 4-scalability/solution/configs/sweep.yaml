@@ -1,0 +1,11 @@
+# A sweep: four fixed configurations, launched together.  make sweep JOBS=1 THREADS=4
+# Every run gets the shared overrides, then its own. Overrides use train.py's section.key=value form.
+shared:
+  - train.epochs=1
+  - mlflow.experiment=eurosat-triage-sweep
+
+runs:
+  - [train.lr=0.001]
+  - [train.lr=0.004]
+  - [model.width=16]
+  - [model.width=48]

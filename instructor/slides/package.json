@@ -1,0 +1,14 @@
+{
+  "name": "mlops-workshop-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "export": "for f in 0*.md; do slidev export \"$f\" --output \"../../handouts/${f%.md}.pdf\" || exit 1; done"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.65.0"
+  }
+}

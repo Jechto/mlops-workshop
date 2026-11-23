@@ -1,0 +1,16 @@
+# Python and the project folders' derived data
+__pycache__/
+.venv/
+data/
+mlruns/
+*.egg-info/
+
+# Slidev
+node_modules/
+dist/
+.slidev/
+*.local
+
+# Provisioning deploy key (never commit)
+deploy-key
+deploy-key.pub

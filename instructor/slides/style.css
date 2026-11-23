@@ -1,0 +1,133 @@
+/* Shared theme for all module decks. Slidev loads this automatically for
+   every deck in this directory. Adapted from the CogSys Faculty Retreat deck. */
+
+:root {
+  --dtu: #990000;
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #e6e2dd;
+  --paper: #fbfaf8;
+  --tint: #f3efea;
+}
+
+.slidev-layout {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* DTU-red rule along the left edge */
+.slidev-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--dtu);
+}
+
+.slidev-layout h1 {
+  font-size: 2.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.slidev-layout h3 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--dtu);
+  margin: 0 0 0.75rem;
+}
+
+.slidev-layout h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dtu);
+  margin: 0 0 0.45rem;
+}
+
+.slidev-layout p { margin: 0; }
+
+/* Small uppercase line above a title */
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.lede { color: var(--muted); font-size: 1rem; margin-top: 0.3rem !important; }
+.small { font-size: 0.8rem; color: var(--muted); }
+.muted { color: var(--muted); }
+
+/* Numbered steps with red circles */
+.slidev-layout ol.steps { list-style: none !important; margin-left: 0 !important; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+.steps li {
+  list-style: none;
+  margin-left: 0 !important;
+  counter-increment: s;
+  position: relative;
+  padding: 0.45rem 0 0.5rem 2.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--dtu);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.callout {
+  border-left: 3px solid var(--dtu);
+  padding: 0.55rem 0.85rem;
+  background: var(--tint);
+  font-size: 0.88rem;
+}
+
+/* Column with a heavy top rule */
+.col { border-top: 2px solid var(--ink); padding-top: 0.5rem; display: flex; flex-direction: column; }
+.col h4 { color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+
+/* Pill label */
+.tag {
+  align-self: flex-start;
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dtu);
+  border: 1px solid var(--dtu);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.tag.solid { background: var(--dtu); color: white; }
+
+.footline {
+  margin-top: 1.1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}

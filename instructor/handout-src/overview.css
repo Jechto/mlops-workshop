@@ -1,0 +1,102 @@
+@page {
+  size: A4;
+  margin: 12mm 17mm 10mm 17mm;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.3pt;
+  line-height: 1.34;
+  color: #222;
+}
+
+.logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 17mm;
+}
+
+h1 {
+  font-size: 21pt;
+  margin: 0 0 1mm 0;
+  color: #990000;
+}
+
+h1 + p {
+  margin-top: 0;
+  color: #555;
+}
+
+h2 {
+  font-size: 12.5pt;
+  color: #990000;
+  border-bottom: 0.6pt solid #990000;
+  padding-bottom: 0.8mm;
+  margin: 3.5mm 0 1.5mm 0;
+}
+
+blockquote {
+  margin: 3mm 0;
+  padding: 2.2mm 4mm;
+  border-left: 1.2mm solid #990000;
+  background: #f6eeee;
+  font-size: 12pt;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+p {
+  margin: 1.6mm 0;
+}
+
+ul {
+  margin: 0.8mm 0 2mm 0;
+  padding-left: 5mm;
+}
+
+li {
+  margin: 0.3mm 0;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1mm 0 2mm 0;
+}
+
+thead {
+  display: none;
+}
+
+td {
+  padding: 0.15mm 5mm 0.15mm 0;
+}
+
+td:first-child {
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: #990000;
+}
+
+@page directions {
+  size: A4 landscape;
+}
+
+.directions {
+  page: directions;
+  break-before: page;
+}
+
+.directions h2 {
+  margin-top: 0;
+}
+
+.directions img {
+  width: 100%;
+  margin: 3mm 0;
+}

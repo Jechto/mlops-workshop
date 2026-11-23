@@ -1,0 +1,59 @@
+/* One-page participant sheets (vocabulary sheet, Module 1 worksheet).
+   Used by build_overview.py for every document except the day overview. */
+
+@page {
+  size: A4;
+  margin: 12mm 15mm 10mm 15mm;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.34;
+  color: #222;
+}
+
+.logo { position: absolute; top: 0; right: 0; height: 13mm; }
+
+h1 { font-size: 19pt; margin: 0 0 1mm 0; color: #990000; }
+h1 + p { margin-top: 0; color: #555; padding-right: 22mm; }
+
+h2 {
+  font-size: 11.5pt;
+  color: #990000;
+  border-bottom: 0.6pt solid #990000;
+  padding-bottom: 0.8mm;
+  margin: 3.5mm 0 1.5mm 0;
+}
+
+p { margin: 1.4mm 0; }
+ul, ol { margin: 0.8mm 0 2mm 0; padding-left: 5mm; }
+li { margin: 0.4mm 0; }
+.small { font-size: 7.8pt; color: #666; }
+
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm 0; }
+thead { display: none; }
+td, th { padding: 0.6mm 2mm 0.6mm 0; vertical-align: top; border-top: 0.4pt solid #ddd; text-align: left; }
+td:first-child { width: 34mm; }
+
+/* Ring next to text */
+.ring-row { display: flex; gap: 6mm; align-items: center; margin-top: 1mm; }
+.ring-row img { width: 52mm; flex: none; }
+
+/* Ruled lines to write on */
+.lines { height: 30mm; background: repeating-linear-gradient(to bottom, transparent 0, transparent 7.2mm, #bbb 7.2mm, #bbb 7.5mm); }
+.lines.tall { height: 45mm; }
+
+/* Worksheet table with visible headers and writing space */
+table.grid thead { display: table-header-group; }
+table.grid th { font-size: 8pt; color: #990000; text-transform: uppercase; letter-spacing: 0.04em; border-top: 0; }
+table.grid td { height: 9.2mm; border: 0.5pt solid #bbb; padding: 1mm 1.5mm; }
+table.grid td:first-child { width: 22mm; font-weight: 700; }
+
+blockquote {
+  margin: 2.5mm 0;
+  padding: 2mm 4mm;
+  border-left: 1.2mm solid #990000;
+  background: #f6eeee;
+}
+blockquote p { margin: 0; }

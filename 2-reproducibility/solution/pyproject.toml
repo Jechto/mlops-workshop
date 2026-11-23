@@ -1,0 +1,33 @@
+[project]
+name = "eurosat-triage"
+version = "0.1.0"
+description = "Running example for the MLOps workshop: triage of incoming satellite imagery (EuroSAT RGB)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "mlflow",
+    "scipy",
+    "fastapi",
+    "uvicorn",
+    "prometheus-client",
+    "optuna",
+    "optuna-dashboard",
+    "evidently",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -1,0 +1,20 @@
+From: A colleague <colleague@example.com>
+Subject: [PATCH] Flip tiles vertically too: satellite tiles have no up
+
+---
+ triage/fit.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/triage/fit.py b/triage/fit.py
+index a3d860d..9c22d19 100644
+--- a/triage/fit.py
++++ b/triage/fit.py
+@@ -57,6 +57,8 @@ def augment(xb):
+     """Random horizontal flips. xb is a float batch, N x 3 x H x W."""
+     flip = torch.rand(len(xb)) < 0.5
+     xb[flip] = xb[flip].flip(3)
++    vflip = torch.rand(len(xb)) < 0.5  # vertical flips too: satellite tiles have no "up"
++    xb[vflip] = xb[vflip].flip(0)
+     return xb
+ 
+ 
