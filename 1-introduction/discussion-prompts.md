@@ -1,151 +1,30 @@
-<!-- Printable table cards for the Module 1 group discussion: one page per table.
+<!-- The Module 1 group discussion as text. The printed card is discussion-card.pdf (made from the slides; see instructor/notes/1-introduction.md).
      Edit here, then rebuild the PDF: uv run instructor/handout-src/build_overview.py 1-introduction/discussion-prompts.md -->
 
-# Table 1
+# Group discussion
 
-Module 1 · Group discussion · 20 minutes
+Module 1 · 25 minutes in your group
 
-## Your two prompts
+## Six prompts: pick what your group wants
 
-**A. When does an experiment become a system?** What changes the moment somebody else depends on a model's output?
+**A. What does "production" mean?** Where is the point at which a model's mistakes start to cost something?
 
-**B. Who owns what?** Once a model is running, who is responsible for the data, the model, the service, and the decisions made from its output?
+**B. The person who built the model leaves tomorrow.** What breaks first? What should they have left behind?
 
-## How to work
+**C. How would you know your model has got worse?** Assume nobody tells you, and the correct answers arrive weeks later, if ever.
 
-1. **2 min, alone:** jot down your own answer to each prompt before anyone speaks.
-2. **12 min, together:** discuss both prompts.
-3. **6 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write the table number on the sheet.
+**D. A new model scores better than the one in use. Do you swap it in?** What would you check first, who would you ask, and how would you go back?
 
-## The working definition
+**E. Do you handle classic ML, deep learning and LLMs differently?** What would you version, test and monitor for each, and what stays the same?
 
-*MLOps is the engineering practice of getting machine learning models into production and keeping them reliable there, by combining machine learning, software engineering and data engineering through automation, versioning and monitoring.*
-
-## Notes
-
-<div class="lines tall"></div>
-
-<div style="page-break-before: always"></div>
-
-# Table 2
-
-Module 1 · Group discussion · 20 minutes
-
-## Your two prompts
-
-**C. What does "production" mean?** Where is the point at which a model's mistakes start to cost something?
-
-**D. What does "reproducible" mean?** What would somebody need in order to rebuild a model that was trained a year ago?
+**F. Who owns what?** Once a model is running, who is responsible for the data, the model, the service, and the decisions made from its output?
 
 ## How to work
 
-1. **2 min, alone:** jot down your own answer to each prompt before anyone speaks.
-2. **12 min, together:** discuss both prompts.
-3. **6 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write the table number on the sheet.
-
-## The working definition
-
-*MLOps is the engineering practice of getting machine learning models into production and keeping them reliable there, by combining machine learning, software engineering and data engineering through automation, versioning and monitoring.*
-
-## Notes
-
-<div class="lines tall"></div>
-
-<div style="page-break-before: always"></div>
-
-# Table 3
-
-Module 1 · Group discussion · 20 minutes
-
-## Your two prompts
-
-**E. A prediction from six months ago is questioned.** What would you need to answer "why did the model say that?"
-
-**A. When does an experiment become a system?** What changes the moment somebody else depends on a model's output?
-
-## How to work
-
-1. **2 min, alone:** jot down your own answer to each prompt before anyone speaks.
-2. **12 min, together:** discuss both prompts.
-3. **6 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write the table number on the sheet.
-
-## The working definition
-
-*MLOps is the engineering practice of getting machine learning models into production and keeping them reliable there, by combining machine learning, software engineering and data engineering through automation, versioning and monitoring.*
-
-## Notes
-
-<div class="lines tall"></div>
-
-<div style="page-break-before: always"></div>
-
-# Table 4
-
-Module 1 · Group discussion · 20 minutes
-
-## Your two prompts
-
-**B. Who owns what?** Once a model is running, who is responsible for the data, the model, the service, and the decisions made from its output?
-
-**C. What does "production" mean?** Where is the point at which a model's mistakes start to cost something?
-
-## How to work
-
-1. **2 min, alone:** jot down your own answer to each prompt before anyone speaks.
-2. **12 min, together:** discuss both prompts.
-3. **6 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write the table number on the sheet.
-
-## The working definition
-
-*MLOps is the engineering practice of getting machine learning models into production and keeping them reliable there, by combining machine learning, software engineering and data engineering through automation, versioning and monitoring.*
-
-## Notes
-
-<div class="lines tall"></div>
-
-<div style="page-break-before: always"></div>
-
-# Table 5
-
-Module 1 · Group discussion · 20 minutes
-
-## Your two prompts
-
-**D. What does "reproducible" mean?** What would somebody need in order to rebuild a model that was trained a year ago?
-
-**E. A prediction from six months ago is questioned.** What would you need to answer "why did the model say that?"
-
-## How to work
-
-1. **2 min, alone:** jot down your own answer to each prompt before anyone speaks.
-2. **12 min, together:** discuss both prompts.
-3. **6 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write the table number on the sheet.
-
-## The working definition
-
-*MLOps is the engineering practice of getting machine learning models into production and keeping them reliable there, by combining machine learning, software engineering and data engineering through automation, versioning and monitoring.*
-
-## Notes
-
-<div class="lines tall"></div>
-
-<div style="page-break-before: always"></div>
-
-# Table 6
-
-Module 1 · Group discussion · 20 minutes
-
-## Your two prompts
-
-**B. Who owns what?** Once a model is running, who is responsible for the data, the model, the service, and the decisions made from its output?
-
-**D. What does "reproducible" mean?** What would somebody need in order to rebuild a model that was trained a year ago?
-
-## How to work
-
-1. **2 min, alone:** jot down your own answer to each prompt before anyone speaks.
-2. **12 min, together:** discuss both prompts.
-3. **6 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write the table number on the sheet.
+1. **Choose:** one prompt in depth, or several. Your own question is fine too.
+2. **2 min, alone:** jot down your own answer before anyone speaks.
+3. **Discuss:** note what you agree on, and where you disagree.
+4. **Last 5 min:** rewrite the working definition below on the A3 sheet. What would you add, remove or change? Write on the sheet which prompts you picked.
 
 ## The working definition
 

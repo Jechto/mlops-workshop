@@ -8,7 +8,6 @@ Everything the teachers need that participants don't. Participants see this fold
 | `slides/` | One [Slidev](https://sli.dev) deck per module, sharing the theme in `slides/style.css` |
 | `handout-src/` | Sources for the printed sheets (day overview, vocabulary) and `build_overview.py`, which renders Markdown to PDF |
 | `scripts/` | Participant VPS provisioning (`provision.sh`), the probe (`vps-check.sh`), and `build_inbox.py`; see [scripts/README.md](scripts/README.md) |
-| `failure-mode-game/` | The Module 1 failure-mode game, a small web app deployed on Vercel |
 | `GLOSSARY.md` | The workshop's own vocabulary, for whoever edits the materials |
 
 ## Changing the running example
@@ -59,4 +58,10 @@ The **lifecycle ring** is a shared component, `slides/components/LifecycleRing.v
 uv run instructor/handout-src/build_overview.py                                       # day overview -> handouts/overview.pdf
 uv run instructor/handout-src/build_overview.py instructor/handout-src/vocabulary.md  # -> handouts/vocabulary.pdf
 uv run instructor/handout-src/build_overview.py 3-monitoring/scenario-cards.md        # any other sheet: the PDF goes next to the .md
+```
+
+To print, combine the sheets into two jobs in `instructor/print/`: `group_print.pdf` (one per table: discussion card, failure-mode sheet, Module 3 scenario cards) and `participant_print.pdf` (one per person: day overview, vocabulary sheet, MLOps canvas). Print both double-sided, A4, flip on long edge. The Module 3 monitoring canvas is A3 and is printed separately.
+
+```bash
+bash instructor/handout-src/build_print.sh
 ```

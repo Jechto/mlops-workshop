@@ -1,7 +1,7 @@
 <!--
   The lifecycle ring: the recurring figure of all four module decks.
-  Same geometry as the failure-mode game (Data at the top, clockwise), so the
-  room sees one ring all workshop.
+  Same geometry as handout-src/lifecycle-ring.svg (Data at the top, clockwise),
+  so the room sees one ring all workshop.
 
   Usage in any deck in slides/:
     <LifecycleRing />                                     plain ring

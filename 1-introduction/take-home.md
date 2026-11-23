@@ -48,7 +48,7 @@ Module 1 · optional take-home exercise · about 30 minutes. **This sheet is for
 
 ## Inspiration: the failure-mode cards
 
-All eleven cards from the failure-mode game, written around the satellite-image triage model. The game dealt three of them; the rest are here. For each, ask: could this happen to us, at which stage, and what would we notice?
+All eleven cards from the failure-mode game, written around the satellite-image triage model. The game used six of them; the rest are here. For each, ask: could this happen to us, at which stage, and what would we notice?
 
 | | |
 |---|---|
@@ -66,4 +66,4 @@ All eleven cards from the failure-mode game, written around the satellite-image 
 
 **Capabilities to choose from:** data versioning · data validation · experiment tracking · pinned environment (containers) · model registry · automated build & deploy (CI/CD) · input drift monitoring · performance monitoring · feedback & relabelling process · scalable compute. Add your own if none fits.
 
-<p class="small">Card texts: <code>instructor/failure-mode-game/public/js/content.js</code>. Vocabulary: <code>handouts/vocabulary.pdf</code>.</p>
+<p class="small">The game sheet: <code>1-introduction/failure-mode-cards.pdf</code>. Vocabulary: <code>handouts/vocabulary.pdf</code>.</p>

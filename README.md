@@ -8,7 +8,7 @@ Everything is in this one folder, on one branch. Every exercise tells you which 
 
 ```
 mlops-workshop/
-├── handouts/                 the slides of every module, the day overview, the vocabulary sheet
+├── handouts/                 the slides of every module, the day overview, the vocabulary sheet, the MLOps canvas
 ├── 1-introduction/           Module 1: discussion prompts, take-home worksheet (no VPS needed)
 ├── 2-reproducibility/        Module 2
 │   ├── hands-on-1-ladder.md      instructions ...

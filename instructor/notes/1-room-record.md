@@ -10,9 +10,9 @@ Who reads it later:
 
 Type what the room wrote, as on the board.
 
-## 1. Post-it definitions (09:40–09:55)
+## 1. Post-it definitions (09:40–10:10)
 
-Group each post-it under the cluster name the room gave it. Type each post-it as written.
+Group each post-it under the cluster name Nicki gave it on the board. Type each post-it as written.
 
 ### Cluster: _name_
 
@@ -26,20 +26,15 @@ Group each post-it under the cluster name the room gave it. Type each post-it as
 
 - …
 
-## 2. Rewritten working definitions (09:55–10:15)
+## 2. Rewritten working definitions (09:45–10:20)
 
 The starting point was: *MLOps is the engineering practice of getting machine learning models into production and keeping them reliable there, by combining machine learning, software engineering and data engineering through automation, versioning and monitoring.*
 
-| Table | Prompts | Rewritten definition | What they added or removed |
-|---|---|---|---|
-| 1 | A · B | | |
-| 2 | C · D | | |
-| 3 | E · A | | |
-| 4 | B · C | | |
-| 5 | D · E | | |
-| 6 | B · D | | |
+| Table | Prompts picked | Main finding | Rewritten definition | What they added or removed |
+|---|---|---|---|---|
+| | | | | |
 
-Did any table catch what the working definition leaves out (people and ownership, the feedback loop and continuous training)?
+Did any group catch what the working definition leaves out (people and ownership, the feedback loop and continuous training)?
 
 ## 3. Clusters on the ring (10:35)
 
@@ -50,7 +45,7 @@ Did any table catch what the working definition leaves out (people and ownership
 ## 4. Failure-mode game (11:10–11:50)
 
 - Number of tables:
-- Cards dealt:
+- Where the post-its landed, per card (photo of the board):
 - Most contested card, and the result before and after the re-vote:
 - What the debrief surfaced:
 
