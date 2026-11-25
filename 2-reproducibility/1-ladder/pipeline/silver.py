@@ -29,6 +29,9 @@ def build(rows):
                 # TODO (b): a validation rule. The model needs every image to be IMAGE_SHAPE
                 # (64 x 64 x 3). If img.shape is anything else, add a line to `rejected`
                 # (like the one above) and skip the image.
+                if img.shape != IMAGE_SHAPE:
+                    rejected.append(f"{image_id}\twrong shape: {img.shape}, expected {IMAGE_SHAPE}")
+                    continue
 
                 ids.append(image_id)
                 images.append(img)

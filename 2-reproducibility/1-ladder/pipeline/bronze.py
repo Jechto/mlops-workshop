@@ -18,7 +18,9 @@ def verify():
     # TODO (a): bronze must be exactly what landed. For every row in the manifest, compute
     # the md5 of BRONZE / row["file"] (md5sum() is imported above) and compare it with
     # row["md5"]. On a mismatch, refuse: raise SystemExit with a message that names the file.
-    raise NotImplementedError("gap (a): verify the bronze batches against the manifest")
+    for row in rows:
+        if md5sum(BRONZE / row["file"]) != row["md5"]:
+            raise SystemExit(f"bronze file {row['file']} does not match the manifest md5: refusing")
 
     unlisted = {p.name for p in BRONZE.glob("*.zip")} - {row["file"] for row in all_rows}
     if unlisted:

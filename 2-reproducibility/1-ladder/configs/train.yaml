@@ -1,0 +1,10 @@
+seed: 42
+threads: 4
+
+model:
+  width: 32
+
+train:
+  epochs: 2          # short runs for the ladder; 2-lineage/ sets 5
+  batch_size: 128
+  lr: 0.002

@@ -13,7 +13,7 @@ export MLFLOW_DISABLE_TELEMETRY := true
 export DO_NOT_TRACK := true
 
 # Whichever Python environment happens to be in .venv. (Rung 3 replaces this line.)
-PY := .venv/bin/python
+PY := uv run --locked --offline python
 
 .PHONY: help land land-all batches data train mlflow clean-data
 

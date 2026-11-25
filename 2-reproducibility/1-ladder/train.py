@@ -3,59 +3,43 @@
 It works on my machine. Run it with:  make train
 """
 
-import io
-import os
-import zipfile
+import argparse
+import random
 
 import numpy as np
 import torch
 import torch.nn.functional as F
-from PIL import Image
 
-from triage.data import to_tensor
+from triage.config import load_config
+from triage.data import load_gold, to_tensor
 from triage.model import Net
 
-DATA = os.path.expanduser("~/mlops-data/bronze")
-CLASSES = sorted(["AnnualCrop", "Forest", "HerbaceousVegetation", "Highway", "Industrial",
-                  "Pasture", "PermanentCrop", "Residential", "River", "SeaLake"])
+parser = argparse.ArgumentParser()
+parser.add_argument("--config", default="configs/train.yaml")
+parser.add_argument("overrides", nargs="*")       # e.g. train.lr=0.01
+args = parser.parse_args()
+cfg = load_config(args.config, args.overrides)
 
-EPOCHS = 2
-BATCH_SIZE = 128
-LR = 0.002
-WIDTH = 32
+random.seed(cfg.seed)
+np.random.seed(cfg.seed)
+torch.manual_seed(cfg.seed)
+torch.set_num_threads(cfg.threads)                 # the thread count changes floating-point sums
+torch.use_deterministic_algorithms(True)  # fail loudly if an op can't be deterministic
 
-# Read every image straight out of the zip files.
-images, labels = [], []
-for name in os.listdir(DATA):
-    if not name.endswith(".zip"):
-        continue
-    with zipfile.ZipFile(os.path.join(DATA, name)) as zf:
-        for member in zf.namelist():
-            try:
-                img = Image.open(io.BytesIO(zf.read(member))).convert("RGB").resize((64, 64))
-                images.append(np.asarray(img))
-                labels.append(CLASSES.index(member.split("/")[0]))
-            except Exception:
-                pass
-x, y = np.stack(images), np.array(labels)
-
-# 80/20 train/test split.
-perm = np.random.permutation(len(x))
-n_test = len(x) // 5
-x_test, y_test = x[perm[:n_test]], y[perm[:n_test]]
-x_train, y_train = x[perm[n_test:]], y[perm[n_test:]]
+x_train, y_train = load_gold("train")
+x_test, y_test = load_gold("test")
 print(f"{len(x_train)} training images, {len(x_test)} test images")
 
-model = Net(WIDTH)
+model = Net(cfg.model.width)
 pixels = x_train.reshape(-1, 3) / 255
 model.set_normalization(pixels.mean(0), pixels.std(0))
-opt = torch.optim.Adam(model.parameters(), lr=LR)
+opt = torch.optim.Adam(model.parameters(), lr=cfg.train.lr)
 xt, yt = to_tensor(x_train), torch.from_numpy(y_train)
 
-for epoch in range(1, EPOCHS + 1):
+for epoch in range(1, cfg.train.epochs + 1):
     perm = torch.randperm(len(xt))
-    for i in range(0, len(xt), BATCH_SIZE):
-        idx = perm[i:i + BATCH_SIZE]
+    for i in range(0, len(xt), cfg.train.batch_size):
+        idx = perm[i:i + cfg.train.batch_size]
         xb = xt[idx]
         flip = torch.rand(len(idx)) < 0.5
         xb[flip] = xb[flip].flip(3)

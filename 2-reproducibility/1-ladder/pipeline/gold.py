@@ -18,7 +18,8 @@ def build():
     # gives, and the permutation below is unseeded, so gold changes on every run. Sort first
     # (order = np.argsort(ids, kind="stable")), then shuffle that order with a generator
     # seeded by SPLIT_SEED (np.random.default_rng(SPLIT_SEED).permutation(...)).
-    order = np.random.permutation(len(ids))
+    order = np.argsort(ids, kind="stable")
+    order = order[np.random.default_rng(SPLIT_SEED).permutation(len(order))]
 
     n_test = int(len(order) * TEST_FRACTION)
     n_val = int(len(order) * VAL_FRACTION)
