@@ -8,14 +8,17 @@
 import argparse
 import random
 import time
-from dataclasses import asdict  # noqa: F401  (for TODO 2)
+from dataclasses import asdict
 
+import mlflow
+import mlflow.pytorch
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-from triage.config import flatten, load_config  # noqa: F401  (flatten is for TODO 2)
+from triage.config import flatten, load_config
 from triage.data import load_gold, to_tensor
+from triage.lineage import collect
 from triage.model import Net
 
 
@@ -55,33 +58,32 @@ def main():
     opt = torch.optim.Adam(model.parameters(), lr=cfg.train.lr, weight_decay=cfg.train.weight_decay)
     xt, yt = to_tensor(x_train), torch.from_numpy(y_train)
 
-    # TODO 1: log this run to MLflow (http://localhost:5000; start the server with `make mlflow`).
-    #   import mlflow, then point it at cfg.mlflow.tracking_uri and cfg.mlflow.experiment, and wrap
-    #   the training below in `with mlflow.start_run() as run:`.
-    # TODO 2: log every config value as a param (flatten(cfg) gives {"train.lr": 0.002, ...}),
-    #   and the effective config (overrides included) as an artifact:
-    #   mlflow.log_dict(asdict(cfg), "config/train.yaml")
-    # TODO 3: set the lineage tags: `from triage.lineage import collect` and mlflow.set_tags(collect()).
-    #   Look at what collect() returns: which term of the equation does each tag pin down?
-    start = time.time()
-    for epoch in range(1, cfg.train.epochs + 1):
-        perm = torch.randperm(len(xt))
-        for i in range(0, len(xt), cfg.train.batch_size):
-            idx = perm[i:i + cfg.train.batch_size]
-            xb = xt[idx]
-            flip = torch.rand(len(idx)) < 0.5
-            xb[flip] = xb[flip].flip(3)
-            loss = F.cross_entropy(model(xb), yt[idx])
-            opt.zero_grad()
-            loss.backward()
-            opt.step()
-        val_acc = evaluate(model, x_val, y_val)
-        # TODO 4: log train_loss and val_acc as metrics, with step=epoch.
-        print(f"epoch {epoch}  loss {loss.item():.3f}  val_acc {val_acc:.4f}  {time.time() - start:.0f}s", flush=True)
+    mlflow.set_tracking_uri(cfg.mlflow.tracking_uri)
+    mlflow.set_experiment(cfg.mlflow.experiment)
+    with mlflow.start_run() as run:
+        mlflow.log_params(flatten(cfg))
+        mlflow.log_dict(asdict(cfg), "config/train.yaml")
+        mlflow.set_tags(collect())
+        start = time.time()
+        for epoch in range(1, cfg.train.epochs + 1):
+            perm = torch.randperm(len(xt))
+            for i in range(0, len(xt), cfg.train.batch_size):
+                idx = perm[i:i + cfg.train.batch_size]
+                xb = xt[idx]
+                flip = torch.rand(len(idx)) < 0.5
+                xb[flip] = xb[flip].flip(3)
+                loss = F.cross_entropy(model(xb), yt[idx])
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+            val_acc = evaluate(model, x_val, y_val)
+            mlflow.log_metrics({"train_loss": loss.item(), "val_acc": val_acc}, step=epoch)
+            print(f"epoch {epoch}  loss {loss.item():.3f}  val_acc {val_acc:.4f}  {time.time() - start:.0f}s", flush=True)
 
-    test_acc = evaluate(model, x_test, y_test)
-    # TODO 5: log test_acc, and log the model itself:
-    #   mlflow.pytorch.log_model(model, name="model", input_example=to_tensor(x_val[:4]).numpy())
+        test_acc = evaluate(model, x_test, y_test)
+        mlflow.log_metric("test_acc", test_acc)
+        mlflow.pytorch.log_model(model, name="model", input_example=to_tensor(x_val[:4]).numpy())
+        print(f"run {run.info.run_id}")
     print(f"test_acc {test_acc:.4f}")
 
 
