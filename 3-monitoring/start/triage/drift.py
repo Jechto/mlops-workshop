@@ -11,7 +11,7 @@ The result goes to ~/mlops-data/monitoring/latest.json, which the service publis
 import argparse
 
 import numpy as np
-from scipy import stats  # noqa: F401  (for gap b)
+from scipy import stats
 
 from triage.window import (
     MODEL_NAME, MONITORING, load_window, reference_images, tracking_uri, update_latest,
@@ -25,25 +25,28 @@ PSI_ALARM = 0.25  # rule of thumb: < 0.1 stable, 0.1-0.25 watch, > 0.25 act
 
 def image_features(images):
     """uint8 N x 64 x 64 x 3 -> float N x 6: mean brightness and contrast (std) per channel, in [0, 1]."""
-    # TODO (a): scale to [0, 1], then return the per-channel mean (brightness) and the per-channel
-    #   standard deviation (contrast) of each image, as one N x 6 array in the order of FEATURES.
-    #   Hint: images have shape N x 64 x 64 x 3, so take .mean() and .std() over axis=(1, 2).
-    raise NotImplementedError("gap (a) in triage/drift.py: image_features")
+    x = np.asarray(images, dtype=np.float32) / 255.0
+    # Reduce over height and width (axes 1, 2): one value per image and channel, N x 3 each.
+    return np.concatenate([x.mean(axis=(1, 2)), x.std(axis=(1, 2))], axis=1)
 
 
 def ks_test(reference, current):
     """Two-sample KS test per feature column: [(statistic, p-value), ...]."""
-    # TODO (b): for each feature column j, run scipy's two-sample KS test (stats.ks_2samp) on
-    #   reference[:, j] and current[:, j], and return a list of (statistic, p-value) tuples.
-    raise NotImplementedError("gap (b) in triage/drift.py: ks_test")
+    results = []
+    for j in range(reference.shape[1]):
+        r = stats.ks_2samp(reference[:, j], current[:, j])
+        results.append((float(r.statistic), float(r.pvalue)))
+    return results
 
 
 def psi(reference_classes, current_classes, n_classes=10, eps=1e-4):
     """Population stability index between two lists of predicted class indices."""
-    # TODO (c): q = the share of each class in reference_classes, p = the same for current_classes
-    #   (np.bincount(..., minlength=n_classes) / len(...)). Clip both to at least eps, so an
-    #   empty class does not divide by zero, then return sum((p - q) * ln(p / q)) as a float.
-    raise NotImplementedError("gap (c) in triage/drift.py: psi")
+    reference_classes = np.asarray(reference_classes, dtype=int)
+    current_classes = np.asarray(current_classes, dtype=int)
+    q = np.bincount(reference_classes, minlength=n_classes) / len(reference_classes)
+    p = np.bincount(current_classes, minlength=n_classes) / len(current_classes)
+    q, p = np.clip(q, eps, None), np.clip(p, eps, None)
+    return float(np.sum((p - q) * np.log(p / q)))
 
 
 def reference(version):

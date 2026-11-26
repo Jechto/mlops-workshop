@@ -22,18 +22,18 @@ import mlflow
 import torch
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import Response
-from prometheus_client import CONTENT_TYPE_LATEST, REGISTRY, Counter, Histogram, generate_latest  # noqa: F401
+from prometheus_client import CONTENT_TYPE_LATEST, REGISTRY, Counter, Histogram, generate_latest
 from prometheus_client.core import GaugeMetricFamily
 
 from triage.data import CLASSES, to_tensor
 from triage.window import IMAGES, LATEST, MODEL_NAME, REQUESTS, decode, tracking_uri
 
 # --- service layer metrics ---------------------------------------------------------------------
-# TODO 1: a Counter "predict_requests_total" of answered requests, with the label "predicted_class".
-# TODO 2: a Histogram "predict_latency_seconds" of the time it takes to answer a request.
-#         Our answers take milliseconds, so pass buckets=(0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0).
-# TODO 3: a Counter "predict_errors_total" of rejected requests, with the label "reason".
-# The prometheus_client docs: https://prometheus.github.io/client_python/instrumenting/
+# The client library appends "_total" to a Counter's name on exposition, so we pass the base name.
+REQUESTS_TOTAL = Counter("predict_requests", "Answered /predict requests", ["predicted_class"])
+LATENCY = Histogram("predict_latency_seconds", "Time to answer a /predict request",
+                    buckets=(0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0))
+ERRORS_TOTAL = Counter("predict_errors", "Rejected /predict requests", ["reason"])
 
 
 # --- data and model layer metrics: published from latest.json, written by `make drift`/`labels`
@@ -96,7 +96,7 @@ def predict(file: UploadFile = File(...)):
     try:
         img = decode(data)
     except ValueError as err:
-        # TODO 3: count the rejected request, with reason="bad_image".
+        ERRORS_TOTAL.labels(reason="bad_image").inc()
         raise HTTPException(status_code=400, detail=str(err))
 
     with torch.no_grad():
@@ -116,8 +116,8 @@ def predict(file: UploadFile = File(...)):
     with log_lock, open(REQUESTS, "a") as f:
         f.write(json.dumps(line) + "\n")
 
-    # TODO 1: count the answered request, labelled with the predicted class (CLASSES[k]).
-    # TODO 2: observe the time since `start` in the latency histogram.
+    REQUESTS_TOTAL.labels(predicted_class=CLASSES[k]).inc()
+    LATENCY.observe(time.perf_counter() - start)
     return answer
 
 

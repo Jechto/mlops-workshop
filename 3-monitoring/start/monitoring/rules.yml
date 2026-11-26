@@ -1,0 +1,10 @@
+# Recording rules: named queries that Prometheus evaluates every interval and stores as new metrics.
+# Naming convention: level:metric:operation, i.e. "aggregated by predicted_class, from
+# predict_requests, as a 1-minute rate".
+groups:
+  - name: eurosat-triage
+    interval: 5s
+    rules:
+      # Requests per second answered by the service, one series per predicted class.
+      - record: predicted_class:predict_requests:rate1m
+        expr: sum by (predicted_class) (rate(predict_requests_total[1m]))
